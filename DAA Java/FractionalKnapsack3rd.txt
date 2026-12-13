@@ -1,0 +1,90 @@
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class FractionalKnapsack {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter no. of Items Present : ");
+        int items = sc.nextInt();
+        System.out.print("Enter Capacity of KnapSack : ");
+        int capacity = sc.nextInt();
+
+        int[] weight = new int[items];
+        System.out.println("Enter Weight of Items : ");
+        for (int i = 0; i < items; i++) {
+            System.out.print("Item " + (i + 1) + " : ");
+            weight[i] = sc.nextInt();
+        }
+
+        int[] profit = new int[items];
+        System.out.println("Enter Profit of respective Items : ");
+        for (int i = 0; i < items; i++) {
+            System.out.print("Item " + (i + 1) + " : ");
+            profit[i] = sc.nextInt();
+        }
+
+        // Calculating the profit/weight ratio of each item.
+        double[] pwratio = new double[items];
+        for (int i = 0; i < items; i++) {
+            pwratio[i] = ((double) profit[i] / weight[i]);
+        }
+
+        System.out.println("\nWeight : " + Arrays.toString(weight));
+        System.out.println("Profit : " + Arrays.toString(profit));
+        System.out.println("Profit/Weight Ratio : " + Arrays.toString(pwratio));
+
+        // Sorting in Descending order of pwratio
+        for (int i = 0; i < items - 1; i++) {
+            for (int j = 0; j < items - 1 - i; j++) {
+                if (pwratio[j] < pwratio[j + 1]) {    // '<' used because of descending order
+                    double temp = pwratio[j + 1];
+                    pwratio[j + 1] = pwratio[j];    // sorting pwratio array
+                    pwratio[j] = temp;
+
+                    int t = profit[j + 1];
+                    profit[j + 1] = profit[j];  // sorting profit array
+                    profit[j] = t;
+
+                    t = weight[j + 1];
+                    weight[j + 1] = weight[j];  // sorting weight array
+                    weight[j] = t;
+
+                }
+            }
+        }
+
+        System.out.println("\nSorted in Descending order of P/W ratio : ");
+        System.out.println("Weight : " + Arrays.toString(weight));
+        System.out.println("Profit : " + Arrays.toString(profit));
+        System.out.println("Profit/Weight Ratio : " + Arrays.toString(pwratio));
+
+        // Greedy Approach
+        double MaxProfit = 0;
+
+        for (int i = 0; i < items; i++) {
+            if (weight[i] <= capacity) {
+                MaxProfit = MaxProfit + profit[i];
+                capacity = capacity - weight[i];
+            } else {
+                MaxProfit = MaxProfit + (pwratio[i] * capacity);
+                break;
+            }
+        }
+
+        System.out.println("\nMaximum Profit = " + MaxProfit);
+
+    }
+}
+
+// Line 39 IMPORTANT
+
+
+/*
+1. Calculate the profit/weight ratio of each item.
+2. Sort items in descending order of their ratio.
+3. Select the item having the highest ratio first.
+4. If the item fits, take the complete item.
+5. Otherwise, take a fraction of that item.
+6. Repeat until the knapsack capacity becomes full.
+7. Display the maximum profit.
+ */

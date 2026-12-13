@@ -1,0 +1,64 @@
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class ZeroOneKnapSack {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter No. of Items Present : ");
+        int items = sc.nextInt();
+        System.out.print("Enter Maximum Capacity of KnapSack : ");
+        int capacity = sc.nextInt();
+
+        int[] weight = new int[items];
+        System.out.println("Enter Weights of Each Item - ");
+        for (int i=0 ; i<items ; i++){
+            System.out.print("Item "+(i+1)+" : ");
+            weight[i]=sc.nextInt();
+        }
+
+        int[] profit = new int[items];
+        System.out.println("Enter Profit of Respective Items - ");
+        for(int i=0 ; i<items ; i++){
+            System.out.print("Profit "+(i+1)+" : ");
+            profit[i]=sc.nextInt();
+        }
+
+        System.out.println("\nWeight - "+Arrays.toString(weight));
+        System.out.println("Profit - "+Arrays.toString(profit));
+
+        //creating 2d DP table
+        // int[row][column] dp = new int[items+1][knapsack Capacity+1]
+        // +1 is used because we consider 0 items and 0 capacity also
+        int[][] dp = new int[items+1][capacity+1];
+
+        for (int i=1 ; i<=items ; i++){ // Outer Loop -> selects item one by one
+            for(int w=1 ; w<=capacity ; w++){
+                if (weight[i-1]<=w){
+                    dp[i][w] = Math.max(profit[i-1]+dp[i-1][w-weight[i-1]],dp[i-1][w]);
+                }else{
+                    dp[i][w] = dp[i-1][w];
+                }
+            }
+        }
+
+        System.out.println("\nMaximum Profit : "+ dp[items][capacity]);
+
+
+    }
+}
+
+// in above code i-1 for arrays represent current object
+
+
+/*
+1. Take the number of items and knapsack capacity.
+2. Store weights and profits in arrays.
+3. Create a 2D DP table.
+4. Check whether the item’s weight is less than or equal to the current capacity.
+5. If yes, choose the maximum profit between:
+    * Including the item.
+    * Excluding the item.
+6. If no, exclude the item.
+7. The last cell dp[n][capacity] gives the maximum profit.
+ */

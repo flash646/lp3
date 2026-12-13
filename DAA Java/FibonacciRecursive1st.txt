@@ -1,0 +1,24 @@
+import java.util.Scanner;
+
+public class fibonacciRecursive {
+
+    public int fibonacciNumber(int n){
+        if(n<=1){
+            return n;
+        }
+        return fibonacciNumber(n-1) + fibonacciNumber(n-2);
+    }
+
+    public static void main(String[] args) {
+
+        fibonacciRecursive fib = new fibonacciRecursive();
+
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter How many no. of series you want : ");
+        int no = sc.nextInt();
+
+        for (int i=0 ; i<no ; i++){
+            System.out.print(fib.fibonacciNumber(i)+" ");
+        }
+    }
+}
