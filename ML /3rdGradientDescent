@@ -1,0 +1,37 @@
+def f(x):
+    return (x+3)**2
+
+def df(x):
+    return 2*(x+3)
+
+x=2
+learning_rate=float(input("Enter Learing rate: "))
+iteration = int(input("Enter no iteration"))
+
+for i in range(iteration):
+    x=x-learning_rate*df(x)
+
+    print("Iteration :", i+1, "x=", round(x, 4),
+          "y=", round(f(x), 4))
+
+print("\nLocal Minima :")
+print("x = ", round(x, 4))
+print("y = ", round(df(x),4))
+
+
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x_values= np.linspace(-6,4,100)
+y_values= (x_values+3)**2
+
+plt.plot(x_values, y_values, label='y=(x+3)^2')
+plt.scatter(-3, 0, color='red', label='minimum point')
+
+plt.xlabel('x')
+plt.ylabel('y')
+plt.title("Gradient Descent - Local Minimum ")
+plt.legend()
+plt.grid()
+plt.show()
