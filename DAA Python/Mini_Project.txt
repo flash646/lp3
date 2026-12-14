@@ -1,0 +1,37 @@
+import threading
+
+A = [
+    [3, 5, 7, 2],
+    [4, 6, 8, 1],
+    [2, 9, 3, 5],
+    [6, 1, 4, 7]
+]
+
+B = [
+    [5, 2, 3, 4],
+    [1, 6, 7, 2],
+    [8, 3, 5, 1],
+    [4, 7, 2, 6]
+]
+
+C = [[0]*4 for i in range(4)]
+
+def multiply(row):
+    for j in range(4):
+        for k in range(4):
+            C[row][j] += A[row][k] * B[k][j]
+
+threads = []
+
+for i in range(4):
+    t = threading.Thread(target=multiply, args=(i,))
+    threads.append(t)
+    t.start()
+
+for t in threads:
+    t.join()
+
+print("Multiplication of A and B:")
+
+for row in C:
+    print(row)

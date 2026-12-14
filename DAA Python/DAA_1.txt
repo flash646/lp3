@@ -1,0 +1,36 @@
+nterms=int(input("Enter the no. of Sequence : "))
+n1,n2=0,1
+count=0
+
+if nterms<=0:
+    print("Please Enter a Possitive No.")
+elif nterms==1:
+    print("Fibonacci Sequence Upto",nterms,":")
+    print(n1)
+else:
+    print("Fibonacci Sequence of the following")
+    while count<nterms:
+        print(n1,end=" " )
+        nth=n1+n2
+        n1=n2
+        n2=nth
+        count+=1
+                 
+def recur_fibo(n):
+    if n<=1:
+        return(n)
+    else:
+        return recur_fibo(n-1)+recur_fibo(n-2)
+nterms=int(input("Enter the no. of Sequence :"))
+if nterms<=0:
+    print("Please enter valid no.")
+else:
+    print("Fibonacci Sequence of followng:")
+    for i in range(nterms):
+        print(recur_fibo(i),end=" ")
+
+    
+    
+            
+                 
+           

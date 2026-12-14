@@ -1,0 +1,30 @@
+import heapq
+
+# Input characters and frequencies
+chars = ['A', 'B', 'C', 'D', 'E', 'F']
+freq = [5, 9, 12, 13, 16, 45]
+
+# Create Min Heap
+heap = [[freq[i], chars[i], None, None] for i in range(len(chars))]
+heapq.heapify(heap)
+
+# Build Huffman Tree
+while len(heap) > 1:
+    left = heapq.heappop(heap)
+    right = heapq.heappop(heap)
+
+    new = [left[0] + right[0], left[1] + right[1], left, right]
+    heapq.heappush(heap, new)
+
+# Generate Huffman Codes
+def generate(node, code=""):
+    if node[2] is None and node[3] is None:
+        print(node[1], ":", code)
+        return
+
+    generate(node[2], code + "0")
+    generate(node[3], code + "1")
+
+
+print("Huffman Codes:")
+generate(heap[0])

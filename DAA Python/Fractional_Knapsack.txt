@@ -1,0 +1,31 @@
+class item:
+    def __init__(self,value,weight):
+        self.value=value
+        self.weight=weight
+def Fractionalknapsack(W,arr):
+    arr.sort(key=lambda x:x.value/x.weight,reverse=True)
+    finalvalue=0.0
+
+    for item in arr:
+        if item.weight<=W:
+            W-=item.weight
+            finalvalue+=item.value
+        else:
+            finalvalue+=item.value * W /item.weight
+            break
+        return finalvalue
+if __name__=="__main__":
+    n=int(input("Enter the no. of Items :"))
+    arr=[]
+    for i in range(n):
+        print("Enter the asked Details",i+1)
+        value=float(input("Enter the Value of Item : "))
+        weight=float(input("Enter the Weight of The Item : "))
+        arr.append(item(value,weight))
+    W=float(input("Enter the Knapsack Capacity : "))
+    max_value=Fractionalknapsack(W,arr)
+    print("Maximum value we can ge : ",max_value)
+                      
+        
+
+        
